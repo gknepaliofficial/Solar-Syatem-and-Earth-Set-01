@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>पृथ्वी, ग्रह र खगोल विज्ञान (५० प्रश्न) | प्रतिस्पर्धात्मक क्विज</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Mangal', 'Preeti', 'Segoe UI', 'Roboto', 'Noto Sans Devanagari', sans-serif;
+            background: linear-gradient(135deg, #0b2b3b 0%, #1a4a6f 100%);
+            min-height: 100vh;
+            padding: 30px 20px;
+        }
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        .subtitle {
+            text-align: center;
+            color: #f0f0f0;
+            margin-bottom: 20px;
+            font-size: 16px;
+        }
+        .progress {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            background: rgba(0,0,0,0.2);
+            display: inline-block;
+            padding: 6px 20px;
+            border-radius: 50px;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .question-card {
+            background: white;
+            border-radius: 18px;
+            padding: 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .question-card.answered {
+            opacity: 0.98;
+        }
+        .question-text {
+            font-size: 19px;
+            font-weight: bold;
+            color: #0a2f44;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1e6f5c;
+            line-height: 1.4;
+        }
+        .options {
+            margin: 15px 0;
+        }
+        .option {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 10px 15px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 2px solid #e0e0e0;
+        }
+        .option:hover {
+            background: #e9ecef;
+            border-color: #1e6f5c;
+        }
+        .option.disabled-option {
+            cursor: not-allowed;
+            opacity: 0.85;
+        }
+        .option input {
+            margin-right: 12px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #1e6f5c;
+        }
+        .option.disabled-option input {
+            cursor: not-allowed;
+        }
+        .option label {
+            cursor: pointer;
+            font-size: 16px;
+            color: #1e2a36;
+            flex: 1;
+        }
+        .option.disabled-option label {
+            cursor: not-allowed;
+        }
+        .option-letter {
+            font-weight: bold;
+            background: #1e6f5c;
+            color: white;
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 12px;
+            font-size: 14px;
+        }
+        .option.correct-selected {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        .option.wrong-selected {
+            background: #f8d7da;
+            border-color: #dc3545;
+        }
+        .button-group {
+            margin-top: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+        .view-answer {
+            background: linear-gradient(135deg, #1e6f5c 0%, #0e4d3e 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 40px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        .view-answer:hover {
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        .answer-box {
+            margin-top: 18px;
+            padding: 16px 20px;
+            background: #e8f4fd;
+            border-left: 5px solid #1e6f5c;
+            border-radius: 12px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .correct-answer {
+            font-weight: bold;
+            color: #006400;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+        .reason {
+            color: #2c3e50;
+            font-size: 15px;
+            line-height: 1.5;
+            padding-top: 5px;
+            border-top: 1px dashed #b0d4f0;
+        }
+        .submit-area {
+            text-align: center;
+            margin: 35px 0 25px;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #28965c 0%, #1c6e44 100%);
+            color: white;
+            border: none;
+            padding: 14px 44px;
+            font-size: 20px;
+            font-weight: bold;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+            transition: all 0.3s ease;
+        }
+        .submit-btn:hover {
+            transform: scale(1.03);
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+            box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+        }
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            color: #eef5ff;
+            font-size: 14px;
+            padding: 15px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+
+        /* ----- CUSTOM MODAL (POPUP) STYLES ----- */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0s, opacity 0.3s ease;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .modal-container {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            width: 90%;
+            max-width: 520px;
+            border-radius: 36px;
+            box-shadow: 0 30px 45px rgba(0, 0, 0, 0.4);
+            overflow: hidden;
+            transform: scale(0.9);
+            transition: transform 0.25s cubic-bezier(0.34, 1.2, 0.64, 1);
+            text-align: center;
+            font-family: inherit;
+        }
+        .modal-overlay.active .modal-container {
+            transform: scale(1);
+        }
+        .modal-header {
+            background: #1e6f5c;
+            padding: 20px 20px 14px;
+            color: white;
+        }
+        .modal-header h2 {
+            font-size: 28px;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .modal-header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        .modal-body {
+            padding: 24px 22px 20px;
+        }
+        .score-circle {
+            background: #eef2f7;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 6px rgba(0,0,0,0.05), 0 8px 20px rgba(0,0,0,0.1);
+            border: 3px solid #1e6f5c;
+        }
+        .score-number {
+            font-size: 48px;
+            font-weight: 800;
+            color: #1e6f5c;
+            line-height: 1;
+        }
+        .score-total {
+            font-size: 18px;
+            color: #4a627a;
+            font-weight: 500;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0 10px;
+        }
+        .stat-card {
+            background: #f1f5f9;
+            border-radius: 20px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+        .stat-label {
+            font-size: 14px;
+            color: #4a5568;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+        .stat-value {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1e6f5c;
+        }
+        .percentage-box {
+            background: #e9f5f2;
+            margin: 16px 0 8px;
+            padding: 12px;
+            border-radius: 40px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #0b5345;
+        }
+        .modal-footer {
+            padding: 10px 24px 28px;
+        }
+        .close-modal-btn {
+            background: linear-gradient(135deg, #1e6f5c, #0e4d3e);
+            border: none;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            padding: 12px 28px;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 80%;
+            transition: all 0.2s;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        .close-modal-btn:hover {
+            background: linear-gradient(135deg, #28965c, #1c6e44);
+            transform: scale(1.02);
+        }
+        @media (max-width: 550px) {
+            .stats-grid {
+                gap: 8px;
+            }
+            .stat-value {
+                font-size: 20px;
+            }
+            .score-circle {
+                width: 110px;
+                height: 110px;
+            }
+            .score-number {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌌 ग्रह, पृथ्वी र तारा ज्ञान (५० प्रश्न)</h1>
+    <div class="subtitle">🎯 प्रत्येक प्रश्नको मूल्य: २ अङ्क | एक पटक उत्तर छानेपछि परिवर्तन गर्न मिल्दैन</div>
+    <div style="text-align: center;">
+        <div class="progress">📋 कुल <span>५०</span> प्रश्नहरू | ⭐ प्रति प्रश्न २ अङ्क</div>
+    </div>
+    <div id="questions-container"></div>
+    <div class="submit-area">
+        <button class="submit-btn" id="submitQuiz">✅ सबै उत्तर पेश गर्नुहोस् (Submit Quiz)</button>
+    </div>
+    <div class="footer">
+        🌟 उत्तर चयन गरेपछि तुरुन्तै सही/गलत रङ्ग देखिनेछ र विकल्प लक हुनेछ । पेश गरेपछि विस्तृत स्कोरबोर्ड देखिनेछ।
+    </div>
+</div>
+
+<!-- CUSTOM MODAL (SCORE BOARD) -->
+<div id="scoreModal" class="modal-overlay">
+    <div class="modal-container">
+        <div class="modal-header">
+            <h2>🏆 विस्तृत नतिजा 🏆</h2>
+            <p>ग्रह, पृथ्वी र खगोल क्विज</p>
+        </div>
+        <div class="modal-body">
+            <div class="score-circle">
+                <span class="score-number" id="modalScoreMarks">0</span>
+                <span class="score-total"> / 100</span>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">📋 कुल प्रश्न</div>
+                    <div class="stat-value" id="totalQuestions">50</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">⭐ कुल अङ्क</div>
+                    <div class="stat-value" id="totalMarks">100</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">✅ प्राप्त अङ्क</div>
+                    <div class="stat-value" id="obtainedMarks">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">❌ गलत उत्तर</div>
+                    <div class="stat-value" id="wrongCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">⏭️ छुटाइएको (Skip)</div>
+                    <div class="stat-value" id="skipCount">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">🎯 सही उत्तर</div>
+                    <div class="stat-value" id="correctCount">0</div>
+                </div>
+            </div>
+            <div class="percentage-box" id="percentDisplay">📊 प्रतिशत: 0%</div>
+        </div>
+        <div class="modal-footer">
+            <button class="close-modal-btn" id="closeModalBtn">ठीक छ / बन्द गर्नुहोस्</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ----- ५० प्रश्नहरू (पूरा सूची) - Question 18 and 36 FIXED -----
+    const allQuestions = [
+        { text: "पृथ्वीको जुकाव (Axial Tilt) ले गर्दा के हुन्छ?", options: ["दिन र रात हुनु", "ऋतु परिवर्तन हुनु", "आँधी आउनु", "ज्वारभाटा आउनु"], correct: "ऋतु परिवर्तन हुनु", reason: "अक्षीय झुकाव (२३.५°) का कारण विभिन्न मौसममा सूर्यको किरण फरक कोणमा पर्छ, जसले ऋतु परिवर्तन गराउँछ।" },
+        { text: "सौर्यमण्डलको सबैभन्दा तातो ग्रह कुन हो?", options: ["बुध", "मंगल", "शुक्र", "बृहस्पति"], correct: "शुक्र", reason: "शुक्रको वायुमण्डलमा CO₂ को मात्रा अत्यधिक छ, ग्रीनहाउस प्रभावले बुधभन्दा पनि तातो छ।" },
+        { text: "शनि ग्रहको सबैभन्दा ठूलो उपग्रह कुन हो?", options: ["चन्द्रमा", "फोबोस", "टाइटन", "युरोपा"], correct: "टाइटन", reason: "टाइटन शनिको सबैभन्दा ठूलो चन्द्रमा हो, जुन सौर्यमण्डलको दोस्रो ठूलो उपग्रह हो।" },
+        { text: "सूर्यको प्रकाश पृथ्वी सम्म आइपुग्न कति समय लाग्छ?", options: ["५ मिनेट २० सेकेण्ड", "७ मिनेट २० सेकेण्ड", "८ मिनेट २० सेकेण्ड", "१० मिनेट २० सेकेण्ड"], correct: "८ मिनेट २० सेकेण्ड", reason: "सूर्य र पृथ्वीबीचको दूरी प्रकाशको गतिले ८ मिनेट २० सेकेण्डमा पार गर्छ।" },
+        { text: "सबैभन्दा धेरै उपग्रह भएको ग्रह कुन हो?", options: ["बृहस्पति", "शनि", "मंगल", "शुक्र"], correct: "शनि", reason: "शनिको ८२ वटा पुष्टि भएका उपग्रह छन्, जुन सबैभन्दा धेरै हो।" },
+        { text: "\"Evening Star\" वा \"Morning Star\" भनेर कुन ग्रहलाई चिनिन्छ?", options: ["बुध", "शुक्र", "मंगल", "बृहस्पति"], correct: "शुक्र", reason: "शुक्र सूर्योदय अघि र सूर्यास्त पछि चम्किलो देखिन्छ।" },
+        { text: "सौर्यमण्डलको सबैभन्दा सानो ग्रह कुन हो?", options: ["शुक्र", "बुध", "मंगल", "वरुण"], correct: "बुध", reason: "बुधको व्यास करिब ४,८७९ किमि छ, जो सबैभन्दा सानो ग्रह हो।" },
+        { text: "पृथ्वीलाई 'नीलो ग्रह' भन्नुको मुख्य कारण के हो?", options: ["वनजङ्गलको कारण", "आकाशको रङ्गले गर्दा", "जलमण्डल (पानी) को अधिकताले गर्दा", "वायुमण्डलले गर्दा"], correct: "जलमण्डल (पानी) को अधिकताले गर्दा", reason: "लगभग ७१% पानीले ढाकेकोले अन्तरिक्षबाट नीलो देखिन्छ।" },
+        { text: "कुन ग्रहलाई 'विशाल रातो धब्बा' (Great Red Spot) भएको ग्रह भनिन्छ?", options: ["शनि", "मंगल", "बृहस्पति", "वरुण"], correct: "बृहस्पति", reason: "विशाल रातो धब्बा बृहस्पतिको एक विशाल तुफान हो, जुन शताब्दीयौंदेखि सक्रिय छ।" },
+        { text: "पृथ्वीको परिधि (Circumference) कति रहेको छ?", options: ["करिब ४०,०७५ किमि", "करिब ५०,००० किमि", "करिब ३०,००० किमि", "करिब ६०,००० किमि"], correct: "करिब ४०,०७५ किमि", reason: "भूमध्यरेखीय परिधि लगभग ४०,०७५ किलोमिटर छ।" },
+        { text: "आफ्नो अक्षमा सबैभन्दा छिटो घुम्ने ग्रह कुन हो?", options: ["पृथ्वी", "शुक्र", "बृहस्पति", "बुध"], correct: "बृहस्पति", reason: "बृहस्पतिले १० घण्टा भन्दा कममा एक चक्कर पूरा गर्छ।" },
+        { text: "ग्रहहरूमध्ये कुन ग्रहको घनत्व (Density) पानीको भन्दा पनि कम छ?", options: ["पृथ्वी", "शनि", "मंगल", "बुध"], correct: "शनि", reason: "शनिको घनत्व ~०.६८७ g/cm³, पानी (१ g/cm³) भन्दा कम।" },
+        { text: "सूर्य कुन ग्याँसको गोला हो?", options: ["अक्सिजन र नाइट्रोजन", "हाइड्रोजन र हिलियम", "कार्बन र ओजोन", "मिथेन र कार्बन डाइअक्साइड"], correct: "हाइड्रोजन र हिलियम", reason: "सूर्यको ~७४% हाइड्रोजन, ~२४% हिलियम।" },
+        { text: "पृथ्वीको कुन गतिको कारणले दिन र रात हुन्छ?", options: ["वार्षिक गति (Revolution)", "दैनिक गति (Rotation)", "दुवै", "कुनै पनि होइन"], correct: "दैनिक गति (Rotation)", reason: "पृथ्वीले आफ्नो अक्षमा घुम्दा सूर्यको सामुन्ने भागमा दिन र पछाडि रात हुन्छ।" },
+        { text: "मंगल ग्रहका दुईवटा उपग्रहहरू कुन-कुन हुन्?", options: ["टाइटन र रिया", "फोबोस र डिमोस", "चन्द्रमा र टाइटन", "गेनिमेड र क्यालिस्टो"], correct: "फोबोस र डिमोस", reason: "यी दुई साना चन्द्रमा मंगलको वरिपरि घुम्छन्।" },
+        { text: "सूर्यबाट पृथ्वी कति दूरीमा अवस्थित छ?", options: ["करिब १५ करोड किमि", "करिब १० करोड किमि", "करिब २० करोड किमि", "करिब २५ करोड किमि"], correct: "करिब १५ करोड किमि", reason: "१ एयू (खगोलीय एकाइ) लगभग १५ करोड किलोमिटर।" },
+        { text: "कुन ग्रहलाई 'हिलो ग्रह' वा 'Ice Giant' भनिन्छ?", options: ["बुध र शुक्र", "अरुण र वरुण", "पृथ्वी र मंगल", "बृहस्पति र शनि"], correct: "अरुण र वरुण", reason: "अरुण र वरुणमा बरफ, मिथेन प्रशस्त छ, तिनीहरू हिलो ग्रह हुन्।" },
+        { text: "पृथ्वीको भित्री भागलाई कति तहमा विभाजन गरिएको छ?", options: ["२", "३", "४", "५"], correct: "३", reason: "क्रस्ट, म्यान्टल र कोर — तीन तह।" },
+        { text: "सौर्यमण्डलको सबैभन्दा ठूलो उपग्रह गेनिमेड (Ganymede) कुन ग्रहको हो?", options: ["शनि", "बृहस्पति", "अरुण", "मंगल"], correct: "बृहस्पति", reason: "गेनिमेड बृहस्पतिको चन्द्रमा हो, सम्पूर्ण सौर्यमण्डलको सबैभन्दा ठूलो उपग्रह।" },
+        { text: "कुन ग्रहलाई 'असफल तारा' (Failed Star) पनि भनिन्छ?", options: ["शुक्र", "शनि", "बृहस्पति", "मंगल"], correct: "बृहस्पति", reason: "बृहस्पतिमा तारा बन्न पर्याप्त पदार्थ छैन, त्यसैले असफल तारा भनिन्छ।" },
+        { text: "पृथ्वीको सबैभन्दा माथिल्लो तहलाई के भनिन्छ?", options: ["म्यान्टल", "कोर", "क्रस्ट (Crust)", "केन्द्रमण्डल"], correct: "क्रस्ट (Crust)", reason: "पृथ्वीको सबैभन्दा बाहिरी ठोस सतहलाई क्रस्ट भनिन्छ।" },
+        { text: "सूर्यको वरिपरि सबैभन्दा ढिलो घुम्ने ग्रह कुन हो?", options: ["बुध", "वरुण", "शनि", "बृहस्पति"], correct: "वरुण", reason: "वरुणलाई सूर्यको परिक्रमा गर्न करिब १६५ वर्ष लाग्छ।" },
+        { text: "पृथ्वीको कति प्रतिशत भाग पानीले ओगटेको छ?", options: ["५०%", "६१%", "७१%", "८०%"], correct: "७१%", reason: "पृथ्वीको सतहको करिब ७१% पानीले ढाकेको छ।" },
+        { text: "दिन र रात बराबर हुने अवस्थालाई के भनिन्छ?", options: ["ग्रहण", "संक्रान्ति", "इक्विनोक्स (Equinox)", "कुनै पनि होइन"], correct: "इक्विनोक्स (Equinox)", reason: "वसन्त र शरद इक्विनोक्समा दिन र रात लगभग बराबर हुन्छ।" },
+        { text: "सौर्यमण्डलमा सूर्य र ग्रहहरूको बीचमा रहने गुरुत्वाकर्षण बललाई के भनिन्छ?", options: ["चुम्बकीय बल", "अभिकेन्द्र बल (Centripetal force)", "घर्षण बल", "अपकेन्द्र बल"], correct: "अभिकेन्द्र बल (Centripetal force)", reason: "गुरुत्वाकर्षणले अभिकेन्द्र बलको रूपमा ग्रहहरूलाई कक्षमा राख्छ।" },
+        { text: "पृथ्वीबाट देखिने सबैभन्दा चम्किलो तारा कुन हो?", options: ["ध्रुवतारा", "सिरियस (Sirius/Dog Star)", "प्रोक्सिमा सेन्चुरी", "कुनै पनि होइन"], correct: "सिरियस (Sirius/Dog Star)", reason: "रात्री आकाशको सबैभन्दा चम्किलो तारा सिरियस हो।" },
+        { text: "हेलीको पुच्छ्रेतारा (Halley's Comet) कति वर्षमा एक पटक देखिन्छ?", options: ["५० वर्ष", "६६ वर्ष", "७६ वर्ष", "८६ वर्ष"], correct: "७६ वर्ष", reason: "हेलीको पुच्छ्रेतारा प्रत्येक ७६ वर्षमा पृथ्वी नजिक आउँछ।" },
+        { text: "सूर्य ग्रहण कुन दिन लाग्छ?", options: ["औंसी", "पूर्णिमा", "एकादशी", "अष्टमी"], correct: "औंसी", reason: "अमावस्या (औंसी) मा चन्द्रमा सूर्य र पृथ्वीको बीचमा आउँदा सूर्य ग्रहण हुन्छ।" },
+        { text: "चन्द्र ग्रहण कुन दिन लाग्छ?", options: ["औंसी", "पूर्णिमा", "संक्रान्ति", "चतुर्थी"], correct: "पूर्णिमा", reason: "पूर्णिमाको रात पृथ्वीको छायाँ चन्द्रमामा पर्दा चन्द्र ग्रहण हुन्छ।" },
+        { text: "पृथ्वीको सबैभन्दा नजिकको ग्रह कुन हो?", options: ["मंगल", "शुक्र", "बुध", "बृहस्पति"], correct: "शुक्र", reason: "शुक्र पृथ्वीको सबैभन्दा नजिकको ग्रह (दूरीको हिसाबले)।" },
+        { text: "आफ्नो अक्षमा पूर्वबाट पश्चिमतिर घुम्ने ग्रह कुन हो?", options: ["पृथ्वी", "शुक्र", "मंगल", "बृहस्पति"], correct: "शुक्र", reason: "शुक्र प्रतिगामी घुमाइ भएको ग्रह हो (पूर्वबाट पश्चिम)।" },
+        { text: "सूर्यको सतहको तापक्रम कति छ?", options: ["करिब ६०००°C", "करिब ४०००°C", "करिब ८०००°C", "करिब १००००°C"], correct: "करिब ६०००°C", reason: "सूर्यको फोटोस्फियरको तापक्रम करिब ५,५००-६,०००°C।" },
+        { text: "सौर्यमण्डलको कुन ग्रहको वरिपरि स्पष्ट औंठी (Ring) देखिन्छ?", options: ["बृहस्पति", "शनि", "अरुण", "वरुण"], correct: "शनि", reason: "शनिको चिल्लो र चौडा औंठी प्रणाली सबैभन्दा स्पष्ट देखिन्छ।" },
+        { text: "पृथ्वीको सबैभन्दा नजिकको तारा कुन हो?", options: ["सिरियस", "सूर्य", "ध्रुवतारा", "अल्फा सेन्चुरी"], correct: "सूर्य", reason: "सूर्य पृथ्वीको सबैभन्दा निकटको तारा हो, बाँकी तारा प्रकाशवर्ष टाढा।" },
+        { text: "सबैभन्दा छोटो दिन हुने ग्रह कुन हो?", options: ["पृथ्वी", "बृहस्पति", "मंगल", "बुध"], correct: "बृहस्पति", reason: "बृहस्पतिको घुम्ने अवधि ~१० घण्टा, अर्थात् सबैभन्दा छोटो दिन।" },
+        { text: "पृथ्वीको वायुमण्डलमा सबैभन्दा धेरै पाइने ग्याँस कुन हो?", options: ["अक्सिजन", "नाइट्रोजन", "कार्बन डाइअक्साइड", "हाइड्रोजन"], correct: "नाइट्रोजन (७८%)", reason: "पृथ्वीको वायुमण्डलमा ७८% नाइट्रोजन र २१% अक्सिजन।" },
+        { text: "पृथ्वीको जुम्ल्याहा ग्रह (Twin Planet) भनेर कुन ग्रहलाई चिनिन्छ?", options: ["मंगल", "शुक्र", "बुध", "शनि"], correct: "शुक्र", reason: "शुक्रको आकार, पिण्ड र संरचना पृथ्वीसँग मिल्दोजुल्दो छ।" },
+        { text: "सौर्यमण्डलमा कतिवटा ग्रहहरू रहेका छन्?", options: ["७", "८", "९", "१०"], correct: "८", reason: "बुध, शुक्र, पृथ्वी, मंगल, बृहस्पति, शनि, अरुण, वरुण — ८ ग्रह।" },
+        { text: "प्लेटो (Pluto) लाई कुन वर्षदेखि ग्रहको सूचीबाट हटाइएको हो?", options: ["२००४", "२००६", "२००८", "२०१०"], correct: "२००६", reason: "२००६ मा IAU ले प्लुटोलाई बौना ग्रहको रूपमा पुनर्वर्गीकरण गर्यो।" },
+        { text: "सूर्यको बाहिरी तहलाई के भनिन्छ?", options: ["फोटोस्फेयर", "कोरोना (Corona)", "क्रोमोस्फेयर", "कोर"], correct: "कोरोना (Corona)", reason: "सूर्यको सबैभन्दा बाहिरी तहलाई कोरोना भनिन्छ।" },
+        { text: "पृथ्वीको एक मात्र प्राकृतिक उपग्रह कुन हो?", options: ["टाइटन", "फोबोस", "चन्द्रमा", "युरोपा"], correct: "चन्द्रमा", reason: "पृथ्वीको एउटा मात्र प्राकृतिक उपग्रह चन्द्रमा हो।" },
+        { text: "'रातो ग्रह' (Red Planet) भनेर कुन ग्रहलाई चिनिन्छ?", options: ["मंगल", "शुक्र", "बृहस्पति", "बुध"], correct: "मंगल", reason: "मंगलको सतहमा आइरन अक्साइड (रातो माटो) प्रशस्त छ।" },
+        { text: "पृथ्वीलाई आफ्नो अक्षमा एक पटक घुम्न कति समय लाग्छ?", options: ["१२ घण्टा", "२४ घण्टा", "४८ घण्टा", "३६ घण्टा"], correct: "२४ घण्टा", reason: "पृथ्वीको परिक्रमण अवधि २४ घण्टा (एक दिन) हो।" },
+        { text: "पृथ्वीले सूर्यको एक पटक परिक्रमा गर्न कति समय लगाउँछ?", options: ["३६० दिन", "३६५.२५ दिन", "३६६ दिन", "३६४ दिन"], correct: "३६५.२५ दिन", reason: "पृथ्वीले सूर्यको वार्षिक परिक्रमा ३६५.२५ दिनमा पूरा गर्छ।" },
+        { text: "सूर्यबाट सबैभन्दा नजिकको ग्रह कुन हो?", options: ["शुक्र", "मंगल", "बुध", "पृथ्वी"], correct: "बुध", reason: "बुध सूर्यको सबैभन्दा नजिकको ग्रह हो।" },
+        { text: "सौर्यमण्डलको सबैभन्दा ठूलो ग्रह कुन हो?", options: ["शनि", "बृहस्पति", "अरुण", "पृथ्वी"], correct: "बृहस्पति", reason: "बृहस्पति सबैभन्दा ठूलो पिण्ड र आकारको ग्रह हो।" },
+        { text: "पृथ्वीको औसत व्यास कति रहेको छ?", options: ["१२,७४२ किमि", "१२,७५६ किमि", "१२,५०० किमि", "१३,००० किमि"], correct: "१२,७५६ किमि", reason: "पृथ्वीको औसत व्यास लगभग १२,७५६ किमि छ।" },
+        { text: "पृथ्वीको अनुमानित उमेर कति वर्ष मानिन्छ?", options: ["३.५४ अर्ब", "५.५४ अर्ब", "४.५४ अर्ब", "६.५४ अर्ब"], correct: "४.५४ अर्ब", reason: "पृथ्वीको उमेर लगभग ४.५४ अर्ब वर्ष अनुमान गरिएको छ।" },
+        { text: "पृथ्वीको झुकाव (Axial Tilt) कति डिग्री रहेको छ?", options: ["२२.५°", "२३.५°", "२४.५°", "१८.५°"], correct: "२३.५°", reason: "पृथ्वीको अक्षीय झुकाव २३.५ डिग्री छ।" },
+        { text: "कुन ग्रहलाई 'पीत ग्रह' (Yellow Planet) पनि भनिन्छ?", options: ["शुक्र", "शनि", "बृहस्पति", "मंगल"], correct: "शनि", reason: "शनिको रंग पहेँलो देखिने हुँदा कहिलेकाहीँ यसलाई पीत ग्रह पनि भनिन्छ।" }
+    ];
+
+    let questionLocked = new Array(50).fill(false);
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        container.innerHTML = '';
+        allQuestions.forEach((q, idx) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            const qText = document.createElement('div');
+            qText.className = 'question-text';
+            qText.innerText = `${idx+1}. ${q.text}`;
+            card.appendChild(qText);
+            const optionsDiv = document.createElement('div');
+            optionsDiv.className = 'options';
+            const letters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, optIdx) => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `q${idx}`;
+                radio.value = opt;
+                radio.id = `q${idx}_opt${optIdx}`;
+                
+                radio.addEventListener('change', function() {
+                    if (questionLocked[idx]) return;
+                    questionLocked[idx] = true;
+                    const allRadios = card.querySelectorAll('input[type="radio"]');
+                    allRadios.forEach(r => r.disabled = true);
+                    const allOptDivs = card.querySelectorAll('.option');
+                    allOptDivs.forEach(optDiv => optDiv.classList.add('disabled-option'));
+                    
+                    const allOptions = card.querySelectorAll('.option');
+                    allOptions.forEach(optDiv => optDiv.classList.remove('correct-selected', 'wrong-selected'));
+                    
+                    // Highlight correct answer always in green
+                    allOptions.forEach(optDiv => {
+                        const radioInside = optDiv.querySelector('input');
+                        if (radioInside && radioInside.value === q.correct) {
+                            optDiv.classList.add('correct-selected');
+                        }
+                    });
+                    
+                    // If selected answer is wrong, highlight it in red
+                    if (this.value !== q.correct) {
+                        optionDiv.classList.add('wrong-selected');
+                    }
+                });
+                
+                const label = document.createElement('label');
+                label.htmlFor = `q${idx}_opt${optIdx}`;
+                const letterSpan = document.createElement('span');
+                letterSpan.className = 'option-letter';
+                letterSpan.innerText = letters[optIdx];
+                label.appendChild(letterSpan);
+                label.appendChild(document.createTextNode(` ${opt}`));
+                optionDiv.appendChild(radio);
+                optionDiv.appendChild(label);
+                optionsDiv.appendChild(optionDiv);
+            });
+            card.appendChild(optionsDiv);
+            const btnGroup = document.createElement('div');
+            btnGroup.className = 'button-group';
+            const viewBtn = document.createElement('button');
+            viewBtn.innerText = '🔍 उत्तर र कारण हेर्नुहोस्';
+            viewBtn.className = 'view-answer';
+            const answerBox = document.createElement('div');
+            answerBox.className = 'answer-box';
+            viewBtn.onclick = () => {
+                answerBox.innerHTML = `<div class="correct-answer">✅ सही उत्तर: ${q.correct}</div><div class="reason">📖 कारण: ${q.reason}</div>`;
+                answerBox.style.display = 'block';
+            };
+            btnGroup.appendChild(viewBtn);
+            card.appendChild(btnGroup);
+            card.appendChild(answerBox);
+            container.appendChild(card);
+        });
+    }
+
+    function calculateDetailedScore() {
+        let correct = 0;
+        let skipped = 0;
+        for (let i = 0; i < allQuestions.length; i++) {
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!selected) {
+                skipped++;
+                continue;
+            }
+            if (selected.value === allQuestions[i].correct) correct++;
+        }
+        const wrong = allQuestions.length - correct - skipped;
+        const marksObtained = correct * 2;
+        const totalMarks = allQuestions.length * 2;
+        const percent = ((marksObtained / totalMarks) * 100).toFixed(1);
+        return { correct, wrong, skipped, marksObtained, totalMarks, percent, totalQuestions: allQuestions.length };
+    }
+
+    function showCustomScoreModal() {
+        const stats = calculateDetailedScore();
+        document.getElementById('modalScoreMarks').innerText = stats.marksObtained;
+        document.getElementById('totalQuestions').innerText = stats.totalQuestions;
+        document.getElementById('totalMarks').innerText = stats.totalMarks;
+        document.getElementById('obtainedMarks').innerText = stats.marksObtained;
+        document.getElementById('wrongCount').innerText = stats.wrong;
+        document.getElementById('skipCount').innerText = stats.skipped;
+        document.getElementById('correctCount').innerText = stats.correct;
+        document.getElementById('percentDisplay').innerHTML = `📊 प्रतिशत: ${stats.percent}%`;
+        const modal = document.getElementById('scoreModal');
+        modal.classList.add('active');
+    }
+
+    function closeModal() {
+        const modal = document.getElementById('scoreModal');
+        modal.classList.remove('active');
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+        renderQuestions();
+        const submitBtn = document.getElementById('submitQuiz');
+        if (submitBtn) submitBtn.addEventListener('click', showCustomScoreModal);
+        const closeBtn = document.getElementById('closeModalBtn');
+        if (closeBtn) closeBtn.addEventListener('click', closeModal);
+        const overlay = document.getElementById('scoreModal');
+        overlay.addEventListener('click', (e) => {
+            if (e.target === overlay) closeModal();
+        });
+    });
+</script>
+</body>
+</html>
